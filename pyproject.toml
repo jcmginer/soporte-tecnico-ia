@@ -1,0 +1,41 @@
+[project]
+name = "soporte-tecnico-ia"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic==2.15.0",
+    "fastapi>=0.166.0",
+    "mcp==2.3.0",
+    "openai>=3.66.0",
+    "psycopg[binary]>=3.3.10",
+    "pydantic-settings>=2.16.4",
+    "pymupdf==2.2",
+    "sentence-transformers==6.3.0",
+    "torch==2.15.0",
+    "transformers==5.24.1",
+    "uvicorn[standard]>=0.56.0",
+]
+
+# torch solo en CPU: evita ~2,5 GB de librerías CUDA. El reranker corre en CPU
+# porque la VRAM ya la ocupan gpt-oss y bge-m3.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true   # este índice solo se usa para torch, no para el resto
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = [
+    "integration: necesita Postgres con el índice cargado y Ollama",
+    "cloud: llama a la API de Claude (necesita credenciales)",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]

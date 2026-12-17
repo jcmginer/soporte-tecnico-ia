@@ -1,0 +1,20 @@
+# Secretos
+.env
+.env.*
+!.env.example
+
+# Notas personales de trabajo (no se publican)
+PLAN.md
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Editor / SO
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

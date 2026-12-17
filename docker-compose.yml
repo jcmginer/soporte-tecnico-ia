@@ -1,0 +1,87 @@
+# Servicios del asistente de soporte TermoDemo (ficticio).
+# Todos los puertos se publican SOLO en 127.0.0.1: nada queda expuesto a la red.
+# Entre contenedores se usan los nombres de servicio (ollama, db) por la red interna.
+
+services:
+  ollama:
+    image: ollama/ollama:0.40.21
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    environment:
+      OLLAMA_KEEP_ALIVE: "30m"
+      # Contexto de 16k tokens (por defecto 4096). Medido: con bge-m3 cargado, ~14,7 GB de 16.
+      OLLAMA_CONTEXT_LENGTH: "16384"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  db:
+    image: pgvector/pgvector:0.8.7-pg16
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-soporte}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-soporte}
+      POSTGRES_DB: ${POSTGRES_DB:-soporte}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Dentro de la red de Docker, sobrescriben los valores de localhost del .env
+      DATABASE_URL: postgresql://${POSTGRES_USER:-soporte}:${POSTGRES_PASSWORD:-soporte}@db:5432/${POSTGRES_DB:-soporte}
+      LLM_BASE_URL: http://ollama:11434/v1
+    volumes:
+      # Caché de Hugging Face: el modelo del reranker (~2,3 GB) se descarga una sola vez
+      - hf_cache:/root/.cache/huggingface
+    depends_on:
+      db:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Solo arranca con: docker compose --profile n8n up -d  (aprobación por Telegram)
+  n8n:
+    image: n8nio/n8n:3.5.6
+    profiles: ["n8n"]
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      N8N_HOST: localhost
+      N8N_SECURE_COOKIE: "false"
+      GENERIC_TIMEZONE: Europe/Madrid
+    volumes:
+      - n8n_data:/home/node/.n8n
+    restart: unless-stopped
+
+volumes:
+  ollama_models:
+  pg_data:
+  n8n_data:
+  hf_cache:

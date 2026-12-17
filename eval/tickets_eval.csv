@@ -1,0 +1,51 @@
+id,modelo,numero_serie,codigo_error,descripcion,categoria
+EV-01,td-condens-24,C24-2303-90001,E01,"Buenos días, la caldera no prende y en la pantalla pone E01.",encendido
+EV-02,td-condens-30,C30-2209-90002,E03,"Arranca, calienta un poco y se apaga sola. Sale el código E03.",encendido
+EV-03,td-condens-24,C24-2111-90003,E15,"He rearmado varias veces y ahora ya no deja, marca E15.",encendido
+EV-04,td-condens-30,C30-2402-90004,E02,"La presión está casi a cero y la caldera da E02.",hidraulica
+EV-05,td-condens-24,C24-2501-90005,E10,"Después de que vinieran a cambiar un radiador da E10 y hace ruido de agua.",hidraulica
+EV-06,td-aero-9,A09-2310-90006,A13,"La bomba de calor marca A13 y el manómetro está muy bajo.",hidraulica
+EV-07,td-condens-30,C30-2106-90007,E05,"No calienta y la pantalla muestra E05.",sensores
+EV-08,td-aero-9,A09-2204-90008,A16,"El panel muestra A16 y el agua caliente sale templada.",sensores
+EV-09,td-condens-24,C24-2208-90009,E08,"Se oye el ventilador pero no enciende, error E08.",humos
+EV-10,td-condens-30,C30-2312-90010,E13,"Esta mañana con la helada se ha parado con E13.",humos
+EV-11,td-condens-24,C24-2304-90011,E09,"El display se congela y aparece E09.",electronica
+EV-12,td-aero-9,A09-2407-90012,A15,"Se apaga cuando hay mucho consumo en casa, código A15.",electronica
+EV-13,td-condens-30,C30-2203-90013,E14,"Me da E14, he cerrado la llave del gas como pone el manual.",gas
+EV-14,td-condens-24,C24-2410-90014,E18,"El termostato no manda nada a la caldera, sale E18.",comunicaciones
+EV-15,td-aero-9,A09-2301-90015,A11,"La unidad de dentro no se comunica con la de fuera, A11.",comunicaciones
+EV-16,td-aero-9,A09-2205-90016,A02,"Calienta muy poco y el panel marca A02.",refrigeracion
+EV-17,td-aero-9,A09-2311-90017,A07,"No para de hacer desescarches y marca A07.",refrigeracion
+EV-18,td-aero-9,A09-2402-90018,A04,"La máquina de fuera no arranca y sale A04.",compresor
+EV-19,td-aero-9,A09-2109-90019,A03,"Se para la unidad exterior con el código A03.",compresor
+EV-20,td-condens-30,C30-2307-90020,E11,"Hace un ruido fuerte el ventilador y sale E11.",humos
+EV-21,td-condens-24,C24-2305-90021,,"Le doy a encender y no hay llama, y los fogones de la cocina sí funcionan.",encendido
+EV-22,td-condens-30,C30-2110-90022,,"La llama arranca bien pero a los diez minutos se apaga y tengo que volver a darle.",encendido
+EV-23,td-condens-24,C24-2206-90023,,"He pulsado el botón de reset tantas veces que ya no responde.",encendido
+EV-24,td-condens-30,C30-2404-90024,,"No hay forma de que prenda el quemador, solo se oye tic, tic, tic.",encendido
+EV-25,td-condens-24,C24-2302-90025,,"Cada semana tengo que meterle agua porque la presión se cae.",hidraulica
+EV-26,td-condens-30,C30-2208-90026,,"Los radiadores de arriba están fríos y se oye gorgoteo en las tuberías.",hidraulica
+EV-27,td-condens-30,C30-2501-90027,,"Mientras uso el agua caliente de la cocina, los radiadores también se calientan.",hidraulica
+EV-28,td-aero-9,A09-2306-90028,,"El suelo radiante no coge temperatura y la máquina se para avisando de poco caudal de agua.",hidraulica
+EV-29,td-aero-9,A09-2212-90029,,"Esta noche ha helado y la bomba de calor se ha puesto en protección porque el agua estaba muy fría.",hidraulica
+EV-30,td-condens-24,C24-2207-90030,,"El agua de la ducha pasa de fría a muy caliente sin tocar nada; los radiadores van bien.",sensores
+EV-31,td-condens-30,C30-2304-90031,,"Haga frío o calor fuera, la caldera calienta siempre igual, y en la pantalla hay un aviso.",sensores
+EV-32,td-aero-9,A09-2403-90032,,"El panel dice que fuera estamos a -40 grados y estamos en primavera.",sensores
+EV-33,td-aero-9,A09-2210-90033,,"Cada lunes el panel avisa de que el ciclo de desinfección del depósito no ha terminado.",sensores
+EV-34,td-condens-24,C24-2112-90034,,"El ventilador de la caldera suena como un rodamiento roto y luego se para.",humos
+EV-35,td-condens-30,C30-2401-90035,,"Ha helado y el tubo de plástico que sale a la fachada está congelado; la caldera no arranca.",humos
+EV-36,td-condens-24,C24-2309-90036,,"Se oye soplar el ventilador pero no llega a encender; la salida de humos parece taponada por un nido.",humos
+EV-37,td-condens-30,C30-2202-90037,,"Sale agua por el tubito de condensados de abajo y la caldera se bloquea.",humos
+EV-38,td-condens-24,C24-2310-90038,,"La pantalla se ve con rayas y a ratos la caldera se reinicia sola.",electronica
+EV-39,td-aero-9,A09-2308-90039,,"Cuando pongo a la vez la placa de inducción y el horno, la bomba de calor se apaga.",electronica
+EV-40,td-aero-9,A09-2201-90040,,"La unidad exterior hace un clic al intentar arrancar el compresor y se queda parada.",compresor
+EV-41,td-condens-30,C30-2305-90041,,"Huele a gas en la cocina junto a la caldera y se ha bloqueado.",gas
+EV-42,td-condens-24,C24-2405-90042,,"La caldera dice que hay un problema con la válvula del gas y no arranca.",gas
+EV-43,td-condens-30,C30-2206-90043,,"Noto olor a gas cada vez que la caldera intenta arrancar.",gas
+EV-44,td-condens-24,C24-2203-90044,,"Subo el termostato del salón y la caldera ni se entera.",comunicaciones
+EV-45,td-condens-30,C30-2409-90045,,"El termostato inalámbrico se quedó sin pilas y desde entonces la caldera no le hace caso.",comunicaciones
+EV-46,td-aero-9,A09-2309-90046,,"Desde que cortaron la luz, la pantalla de dentro dice que no encuentra la unidad exterior.",comunicaciones
+EV-47,td-aero-9,A09-2207-90047,,"La unidad de fuera está cubierta de escarcha y apenas da calor; el técnico sospecha que falta refrigerante.",refrigeracion
+EV-48,td-aero-9,A09-2404-90048,,"El ventilador de la máquina de fuera no gira; hay hojas metidas entre las aspas.",refrigeracion
+EV-49,td-aero-9,A09-2302-90049,,"La máquina de fuera se pasa el día echando vapor y descongelándose, y la casa no se calienta.",refrigeracion
+EV-50,td-aero-9,A09-2408-90050,,"Al arrancar la bomba de calor salta el diferencial de la casa.",compresor
